@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Wrapsody: Wrapped for anything</title>
+    <meta name="description" content="Spotify gets a Wrapped. Now your films, books, runs and code do too. Drop in any app export and get a Wrapped-style story." />
+    <meta name="theme-color" content="#0e0b1f" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@500;700&family=Libre+Baskerville:wght@400;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div class="record" aria-hidden="true"><span></span></div>
+        <h1>Wrapsody</h1>
+        <p class="tagline">Wrapped for anything.</p>
+        <p class="lede">Spotify gets a Wrapped. Your films, books, runs and code don't. Drop in an export from any app and get your year back as a story.</p>
+      </header>
+
+      <section id="start" class="start">
+        <div class="tone" role="radiogroup" aria-label="Story style">
+          <label><input type="radio" name="tone" value="wholesome" checked /><span>Wholesome</span></label>
+          <label><input type="radio" name="tone" value="roast" /><span>Roast me 🔥</span></label>
+        </div>
+
+        <label id="drop" class="drop" tabindex="0">
+          <input id="file" type="file" multiple accept=".csv,.json,.jsonl,.txt,.tsv,.js,.ics" class="sr-only" />
+          <span class="drop-title">Drop your export here</span>
+          <span class="drop-sub">Exports from Netflix, Letterboxd, Goodreads, Strava, Spotify, X, LinkedIn, YouTube, Kindle, DoorDash, your calendar (for Luma and Partiful), or anything else</span>
+        </label>
+
+        <div class="or"><span>or</span></div>
+
+        <form id="gh" class="gh">
+          <label for="gh-user" class="sr-only">GitHub username</label>
+          <span class="gh-at">github.com/</span>
+          <input id="gh-user" placeholder="username" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          <button class="btn" type="submit">Wrap my GitHub</button>
+        </form>
+
+        <div class="samples">
+          <span>No export handy? Try one:</span>
+          <button class="chip" type="button" data-sample="letterboxd-diary.csv">A year of films</button>
+          <button class="chip" type="button" data-sample="strava-activities.csv">A year of runs</button>
+        </div>
+
+        <details class="howto">
+          <summary>Where do I get my export?</summary>
+          <ul>
+            <li><strong>Letterboxd:</strong> Settings, Data, Export your data. Use <em>diary.csv</em>.</li>
+            <li><strong>Goodreads:</strong> My Books, Import and export, Export library.</li>
+            <li><strong>Strava:</strong> Settings, My Account, Download or delete your account, Request your archive. Use <em>activities.csv</em>.</li>
+            <li><strong>Spotify:</strong> Account, Privacy, Download your data, Extended streaming history. Drop in the JSON files.</li>
+            <li><strong>YouTube:</strong> Google Takeout, YouTube, History, as JSON. Use <em>watch-history.json</em>.</li>
+            <li><strong>Netflix:</strong> Account, your profile, Viewing activity, Download all. Instant.</li>
+            <li><strong>X:</strong> Settings, Your account, Download an archive of your data (arrives in about a day). Unzip it and drop in <em>data/tweets.js</em>.</li>
+            <li><strong>LinkedIn:</strong> Settings, Data privacy, Get a copy of your data. Use <em>Connections.csv</em> (ready in minutes), or <em>Shares.csv</em> for your posts.</li>
+            <li><strong>Luma and Partiful events:</strong> they land in your calendar. In Google Calendar: Settings, Import and export, Export. Unzip it and drop in the <em>.ics</em> file for the calendar your events are on.</li>
+            <li><strong>DoorDash:</strong> request your data from DoorDash's privacy settings (it can take a few days), then drop in the order history file.</li>
+            <li><strong>Kindle and Prime Video:</strong> Amazon, Request your data (takes a few days). Use the Kindle reading sessions or Prime Video viewing history CSV.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="working" class="working" hidden aria-live="polite">
+        <h2 id="working-title">Wrapping it up…</h2>
+        <ol class="steps">
+          <li data-step="read"><span class="dot"></span><span class="step-text">Reading the shape of your file</span><span class="step-time"></span></li>
+          <li data-step="plan"><span class="dot"></span><span class="step-text">AI writes code to analyze it</span><span class="step-time"></span></li>
+          <li data-step="run"><span class="dot"></span><span class="step-text">Running it in a private Daytona sandbox</span><span class="step-time"></span></li>
+          <li data-step="story"><span class="dot"></span><span class="step-text">Writing your story</span><span class="step-time"></span></li>
+        </ol>
+        <p id="fixing" class="note" hidden>The first try hit an error, so the AI is fixing its code.</p>
+        <details id="code-box" class="code-box" hidden>
+          <summary>See the code it ran</summary>
+          <pre><code id="code"></code></pre>
+        </details>
+        <p id="error" class="error" role="alert"></p>
+        <button id="again" class="btn ghost" type="button" hidden>Try something else</button>
+      </section>
+
+      <section id="done" class="done" hidden>
+        <button id="replay" class="btn" type="button">Play my Wrapsody again</button>
+        <button id="flip-tone" class="btn ghost" type="button">Roast this one instead</button>
+        <button id="restart" class="btn ghost" type="button">Wrap something else</button>
+      </section>
+
+      <footer class="foot">
+        <p>Your file goes into a throwaway <a href="https://www.daytona.io" target="_blank" rel="noreferrer">Daytona</a> sandbox with the internet switched off, and is deleted when your story is ready. The AI only sees column names and a few sample rows. <a href="/privacy.html">Privacy</a> · <a href="https://github.com/HarshikaSantoshi/wrapsody">Code</a></p>
+      </footer>
+    </main>
+
+    <div id="story" class="story" hidden role="dialog" aria-label="Your Wrapsody">
+      <div class="bars" id="bars"></div>
+      <button id="close" class="close" type="button" aria-label="Close">×</button>
+      <div id="slide" class="slide"></div>
+      <button class="tap prev" type="button" aria-label="Previous track"></button>
+      <button class="tap next" type="button" aria-label="Next track"></button>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

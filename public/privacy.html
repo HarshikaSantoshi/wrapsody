@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy · Wrapsody</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1 style="font-size: 3rem">Privacy</h1>
+      <p class="lede" style="margin-left: 0">Wrapsody. Last updated December 5, 2026.</p>
+      <h2>The short version</h2>
+      <p>Your file is used to make your story, then it's gone. Nothing is stored, and there are no accounts, ads, or tracking.</p>
+      <h2>What happens to your file</h2>
+      <ul>
+        <li><strong>In your browser,</strong> Wrapsody reads the file's shape: its column names, row count, and a few sample rows.</li>
+        <li><strong>The AI (OpenAI)</strong> sees only that shape, never the whole file, and writes Python code to analyze it. Later it sees the computed facts (like "top film" or "busiest month") to write your story.</li>
+        <li><strong>The full file</strong> goes into a fresh <a href="https://www.daytona.io">Daytona</a> sandbox, a throwaway computer with the internet switched off, where the code runs. The sandbox is deleted as soon as the run ends.</li>
+        <li><strong>Nothing is saved</strong> on Wrapsody's side: not your file, not your facts, not your story. The share card is made in your browser.</li>
+      </ul>
+      <h2>GitHub</h2>
+      <p>If you use a GitHub username, Wrapsody reads that account's public profile, repositories, and recent public activity from GitHub's API, and handles it the same way.</p>
+      <h2>Limits</h2>
+      <p>To keep it free, each visitor can make a handful of Wrapsodies an hour. Your IP address is used only to count that, for one hour.</p>
+      <h2>Questions</h2>
+      <p>Open an issue on <a href="https://github.com/HarshikaSantoshi/wrapsody/issues">GitHub</a>. <a href="/">Back to Wrapsody</a></p>
+    </main>
+  </body>
+</html>
