@@ -11,13 +11,8 @@ Spotify gets a Wrapped. Your films, books, runs and code don't. Drop in an expor
 - **Roast mode:** flip one switch and the story gets gently savage. Or flip it after, without rerunning anything.
 - **It looks like the app it came from:** a LinkedIn story is a feed of posts written in LinkedIn-speak, Netflix is black and red with Top 10 rankings, GitHub draws your year as contribution squares, DoorDash comes as a receipt, and your Luma and Partiful events get a neon party theme. Colors and vibe only, no logos.
 
-**Try it:** <your-vercel-url>
+**Try it:** https://wrapsody-xi.vercel.app/
 
-DELETE THIS LINE AND ADD A DEMO GIF
-
-## Why
-
-<!-- Write this in your own words. Starter: -->
 Every December, everyone posts their Spotify Wrapped, and it's the most fun data most of us ever look at. But the apps I actually care about (the films I watch, the books I read, the runs I go on) either don't do a Wrapped, or do a boring one. They all let you export your data, though. So I built one Wrapped that works on all of them.
 
 ## How it works
